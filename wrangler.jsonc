@@ -11,6 +11,7 @@
     {
       "binding": "DB",
       "database_name": "aim-trainer",
+      "database_id": "ab1c85e0-af16-4620-be5d-05adcbba4b2b",
       "migrations_dir": "migrations"
     }
   ]
