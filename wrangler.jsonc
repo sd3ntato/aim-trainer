@@ -4,8 +4,11 @@
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-16",
   "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
   "vars": {
-    "ALLOWED_ORIGINS": "https://sd3ntato.github.io"
+    "ALLOWED_ORIGINS": "https://sd3ntato.github.io",
+    "GOOGLE_CLIENT_ID": "840521295867-tjq91fv9r10m5rakoejn92046e7uhg7m.apps.googleusercontent.com"
   },
   "d1_databases": [
     {
