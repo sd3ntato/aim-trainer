@@ -1,6 +1,7 @@
 {
   "name": "aim-trainer",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261217.1",
