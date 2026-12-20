@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aim Trainer – free mouse accuracy and timing practice</title>
+<meta name="description" content="A free, minimal aim trainer in your browser. Click each circle as its ring closes to practice mouse accuracy and timing, with adjustable difficulty and a global leaderboard.">
+<style>
+html,body{margin:0;height:100%;background:#fafafa;overflow:hidden;cursor:crosshair;user-select:none}
+canvas{display:block}
+#ui,#board{position:fixed;right:24px;font:300 12px system-ui,sans-serif;color:#aaa;cursor:auto}
+#ui{top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;accent-color:#111}
+#ui input[type=range]{vertical-align:middle;width:140px}
+#ui button,#ui input[type=text]{font:inherit;color:#111;background:none;border:1px solid #ddd;border-radius:999px;padding:3px 10px}
+#ui button{cursor:pointer}
+#ui input[type=text]{width:110px;user-select:text}
+#who{color:#111}
+#note:empty{display:none}
+#board{top:50%;transform:translateY(-50%);width:220px}
+#board h2{font:inherit;margin:0 0 8px}
+#ranks{margin:0;padding-left:18px;line-height:1.8}
+#ranks li span:last-child{float:right}
+#ranks[data-empty=true]::after{content:'no scores yet'}
+#privacy{margin:12px 0 0;font-size:10px;color:#ccc}
+#about{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);margin:0;font:300 11px system-ui,sans-serif;color:#ccc;pointer-events:none;white-space:nowrap}
+</style>
+</head>
+<body oncontextmenu="return false">
+<canvas id="c"></canvas>
+<div id="ui">
+<label>difficulty <input id="level" type="range" min="1" max="10"> <span id="levelOut"></span></label>
+<div id="signin"></div>
+<form id="nick" hidden><input id="nickInput" type="text" placeholder="nickname" required> <button>save</button></form>
+<span><span id="who" hidden></span> <button id="signout" type="button" hidden>sign out</button></span>
+<span id="note"></span>
+</div>
+<section id="board">
+<h2 id="boardTitle">leaderboard</h2>
+<ol id="ranks"></ol>
+<p id="privacy">Signing in with Google stores only an anonymous account id and the nickname you choose.</p>
+</section>
+<p id="about">A free, minimal aim trainer: click each circle as its ring closes to practice mouse accuracy and timing.</p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

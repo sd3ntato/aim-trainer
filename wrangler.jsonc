@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aim-trainer",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://sd3ntato.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aim-trainer",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

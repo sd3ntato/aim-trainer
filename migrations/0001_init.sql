@@ -1,0 +1,26 @@
+CREATE TABLE users (
+  sub TEXT PRIMARY KEY,
+  nickname TEXT UNIQUE COLLATE NOCASE,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE runs (
+  id TEXT PRIMARY KEY,
+  sub TEXT NOT NULL REFERENCES users (sub) ON DELETE CASCADE,
+  seed INTEGER NOT NULL,
+  level INTEGER NOT NULL CHECK (level BETWEEN 1 AND 10),
+  width INTEGER NOT NULL,
+  height INTEGER NOT NULL,
+  started_at INTEGER NOT NULL
+);
+
+CREATE TABLE scores (
+  sub TEXT NOT NULL REFERENCES users (sub) ON DELETE CASCADE,
+  level INTEGER NOT NULL CHECK (level BETWEEN 1 AND 10),
+  score INTEGER NOT NULL,
+  accuracy INTEGER NOT NULL,
+  achieved_at INTEGER NOT NULL,
+  PRIMARY KEY (sub, level)
+);
+
+CREATE INDEX scores_by_level ON scores (level, score DESC);
