@@ -50,5 +50,5 @@ export async function finish(round: Round): Promise<void> {
     });
     app.status = `leaderboard: your best ${String(ranking.best)} ranks #${String(ranking.rank)}`;
   }
-  await loadBoard(round.level);
+  await loadBoard();
 }

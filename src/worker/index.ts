@@ -1,9 +1,11 @@
 import { configure, type Config, type Env } from './config.ts';
-import { cors, HttpError, json } from './http.ts';
+import { address, cors, HttpError, json } from './http.ts';
 import { route } from './routes.ts';
 
 async function respond(request: Request, config: Config): Promise<Response> {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
+  const { success } = await config.limiter.limit({ key: address(request) });
+  if (!success) return json({ error: 'too many requests' }, 429);
   try {
     return await route(request, config);
   } catch (error) {

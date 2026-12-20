@@ -40,16 +40,16 @@ export async function finishRun(config: Config, sub: string, id: string, body: u
   const [, standing] = await config.db.batch<Omit<Ranking, 'score'>>([
     config.db
       .prepare(
-        'INSERT INTO scores (sub, level, score, accuracy, achieved_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (sub, level) DO UPDATE SET score = excluded.score, accuracy = excluded.accuracy, achieved_at = excluded.achieved_at WHERE excluded.score > scores.score',
+        'INSERT INTO scores (sub, level, score, accuracy, achieved_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (sub) DO UPDATE SET level = excluded.level, score = excluded.score, accuracy = excluded.accuracy, achieved_at = excluded.achieved_at WHERE excluded.score > scores.score',
       )
       .bind(sub, run.level, summary.score, summary.accuracy, Date.now()),
     config.db
       .prepare(
-        'SELECT s.score AS best, (SELECT COUNT(*) FROM scores o WHERE o.level = s.level AND o.score > s.score) + 1 AS rank FROM scores s WHERE s.sub = ?1 AND s.level = ?2',
+        'SELECT s.score AS best, (SELECT COUNT(*) FROM scores o WHERE o.score > s.score) + 1 AS rank FROM scores s WHERE s.sub = ?1',
       )
-      .bind(sub, run.level),
+      .bind(sub),
   ]);
   const position = standing?.results[0];
-  if (position === undefined) throw new Error(`score for ${sub} on level ${String(run.level)} was not stored`);
+  if (position === undefined) throw new Error(`score for ${sub} was not stored`);
   return { score: summary.score, ...position };
 }

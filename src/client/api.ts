@@ -41,6 +41,6 @@ export function finishRun(token: string, id: string, clicks: readonly Click[]): 
   return call('POST', `/api/runs/${id}`, token, { clicks } satisfies Submission);
 }
 
-export function leaderboard(level: number): Promise<Board> {
-  return call('GET', `/api/leaderboard?level=${String(level)}`, null, null);
+export function leaderboard(): Promise<Board> {
+  return call('GET', '/api/leaderboard', null, null);
 }

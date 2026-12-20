@@ -14,13 +14,13 @@ export async function account(config: Config, sub: string): Promise<Account> {
 }
 
 export async function login(config: Config, body: unknown): Promise<Session> {
-  const sub = await googleSubject(text(fields(body).credential, JWT, 'credential'), config);
+  const sub = await googleSubject(text(fields(body).credential, JWT, 'credential'), config.clientId);
   await config.db
     .prepare('INSERT INTO users (sub, created_at) VALUES (?1, ?2) ON CONFLICT (sub) DO NOTHING')
     .bind(sub, Date.now())
     .run();
   const { nickname } = await account(config, sub);
-  return { token: await issue(sub, config), nickname };
+  return { token: await issue(sub, config.secret), nickname };
 }
 
 export async function rename(config: Config, sub: string, body: unknown): Promise<Nickname> {

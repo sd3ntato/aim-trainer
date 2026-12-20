@@ -26,13 +26,20 @@ export function cors(response: Response, origin: string | null, allowed: readonl
 }
 
 export async function readJson(request: Request): Promise<unknown> {
-  const text = await request.text();
-  if (text.length > MAX_BODY) throw new HttpError(413, 'request body too large');
+  const length = Number(request.headers.get('Content-Length'));
+  if (!Number.isInteger(length) || length <= 0) throw new HttpError(411, 'content length required');
+  if (length > MAX_BODY) throw new HttpError(413, 'request body too large');
   try {
-    return JSON.parse(text);
+    return JSON.parse(await request.text());
   } catch {
     throw new HttpError(400, 'request body is not valid JSON');
   }
+}
+
+export function address(request: Request): string {
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip === null) throw new Error('request has no client address');
+  return ip;
 }
 
 export function bearer(request: Request): string {

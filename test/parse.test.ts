@@ -20,6 +20,7 @@ test('clicks out of order, out of bounds or after the end are rejected', () => {
   rejected(() => clicks([{ t: DURATION, x: 1, y: 1 }], SETUP));
   rejected(() => clicks([{ t: Number.NaN, x: 1, y: 1 }], SETUP));
   rejected(() => clicks({ length: 1 }, SETUP));
+  rejected(() => clicks(Array.from({ length: 1201 }, (_, t) => ({ t, x: 1, y: 1 })), SETUP));
 });
 
 test('layouts need a known level and a sensible window size', () => {

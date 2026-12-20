@@ -2,7 +2,7 @@ import { authenticate } from './auth.ts';
 import { leaderboard } from './board.ts';
 import type { Config } from './config.ts';
 import { HttpError, json, readJson } from './http.ts';
-import { layout, level } from './parse.ts';
+import { layout } from './parse.ts';
 import { finishRun, startRun } from './runs.ts';
 import { account, login, rename } from './users.ts';
 
@@ -14,17 +14,17 @@ export async function route(request: Request, config: Config): Promise<Response>
     case 'POST /api/login':
       return json(await login(config, await readJson(request)), 200);
     case 'GET /api/me':
-      return json(await account(config, await authenticate(request, config)), 200);
+      return json(await account(config, await authenticate(request, config.secret)), 200);
     case 'PUT /api/nickname':
-      return json(await rename(config, await authenticate(request, config), await readJson(request)), 200);
+      return json(await rename(config, await authenticate(request, config.secret), await readJson(request)), 200);
     case 'POST /api/runs':
-      return json(await startRun(config, await authenticate(request, config), layout(await readJson(request))), 201);
+      return json(await startRun(config, await authenticate(request, config.secret), layout(await readJson(request))), 201);
     case 'GET /api/leaderboard':
-      return json(await leaderboard(config, level(Number(url.searchParams.get('level')))), 200);
+      return json(await leaderboard(config), 200);
   }
   const run = RUN_PATH.exec(url.pathname)?.[1];
   if (request.method === 'POST' && run !== undefined) {
-    return json(await finishRun(config, await authenticate(request, config), run, await readJson(request)), 200);
+    return json(await finishRun(config, await authenticate(request, config.secret), run, await readJson(request)), 200);
   }
   throw new HttpError(404, 'not found');
 }

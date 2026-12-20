@@ -10,6 +10,13 @@
     "ALLOWED_ORIGINS": "https://sd3ntato.github.io",
     "GOOGLE_CLIENT_ID": "840521295867-tjq91fv9r10m5rakoejn92046e7uhg7m.apps.googleusercontent.com"
   },
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

@@ -40,8 +40,9 @@ export function drawEnd(summary: Summary, best: number, level: number, status: s
 }
 
 export function drawMenu(hint: string): void {
-  text('aim trainer', view.width / 2, view.height / 2 - 30, 40, INK, 'center');
-  text('click the circle when the ring touches it', view.width / 2, view.height / 2 + 20, 14, MUTED, 'center');
+  text('aim trainer', view.width / 2, view.height / 2 - 40, 40, INK, 'center');
+  text('for league of legends players', view.width / 2, view.height / 2, 14, MUTED, 'center');
+  text('right or left click the circle when the ring touches it', view.width / 2, view.height / 2 + 24, 14, MUTED, 'center');
   text('click to start', view.width / 2, view.height / 2 + 50, 12, MUTED, 'center');
   text(hint, view.width / 2, view.height / 2 + 74, 12, MUTED, 'center');
 }

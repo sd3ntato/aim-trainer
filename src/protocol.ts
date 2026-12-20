@@ -36,6 +36,7 @@ export interface Ranking {
 export interface Entry {
   readonly nickname: string;
   readonly score: number;
+  readonly level: number;
   readonly accuracy: number;
 }
 

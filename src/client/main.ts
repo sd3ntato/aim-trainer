@@ -3,11 +3,12 @@ import { app, begin, finish } from './app.ts';
 import { loadBoard } from './board.ts';
 import { canvas, ctx, resize, view } from './canvas.ts';
 import { unrankedReason } from './entry.ts';
-import { best, currentLevel, setupLevel } from './level.ts';
+import { best, setupLevel } from './level.ts';
 import { report } from './report.ts';
 import { drawEnd, drawMenu, drawPlay } from './screens.ts';
 
 const RESTART_DELAY = 800;
+const BUTTONS = [0, 2];
 
 function frame(): void {
   const now = performance.now();
@@ -23,12 +24,15 @@ function frame(): void {
   requestAnimationFrame(frame);
 }
 
+canvas.addEventListener('contextmenu', event => { event.preventDefault(); });
+
 canvas.addEventListener('mousedown', event => {
   event.preventDefault();
   const now = performance.now();
   const { stage, round } = app;
+  if (!BUTTONS.includes(event.button)) return;
   if (stage === 'play' && round !== null && !round.over(now)) round.click(now, event.clientX, event.clientY);
-  if ((stage === 'menu' || stage === 'end') && event.button === 0 && now - app.endedAt > RESTART_DELAY) begin().catch(report);
+  if ((stage === 'menu' || stage === 'end') && now - app.endedAt > RESTART_DELAY) begin().catch(report);
 });
 
 addEventListener('resize', () => {
@@ -38,9 +42,8 @@ addEventListener('resize', () => {
 
 setupLevel(level => {
   if (app.stage === 'play') app.round?.changeLevel(level);
-  else loadBoard(level).catch(report);
 });
 resize();
-loadBoard(currentLevel()).catch(report);
+loadBoard().catch(report);
 setupAccount().catch(report);
 requestAnimationFrame(frame);

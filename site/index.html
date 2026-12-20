@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aim Trainer – free mouse accuracy and timing practice</title>
-<meta name="description" content="A free, minimal aim trainer in your browser. Click each circle as its ring closes to practice mouse accuracy and timing, with adjustable difficulty and a global leaderboard.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src __API_ORIGIN__ https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>LoL Aim Trainer – click timing practice for League players</title>
+<meta name="description" content="A free aim trainer for League of Legends players. Right or left click each circle as its ring closes to sharpen the click accuracy and timing you need for last hits and skillshots, then climb the global leaderboard.">
 <style>
 html,body{margin:0;height:100%;background:#fafafa;overflow:hidden;cursor:crosshair;user-select:none}
 canvas{display:block}
@@ -22,10 +23,11 @@ canvas{display:block}
 #ranks li span:last-child{float:right}
 #ranks[data-empty=true]::after{content:'no scores yet'}
 #privacy{margin:12px 0 0;font-size:10px;color:#ccc}
-#about{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);margin:0;font:300 11px system-ui,sans-serif;color:#ccc;pointer-events:none;white-space:nowrap}
+#about{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font:300 11px system-ui,sans-serif;color:#ccc;pointer-events:none;white-space:nowrap;text-align:center}
+#about p{margin:2px 0}
 </style>
 </head>
-<body oncontextmenu="return false">
+<body>
 <canvas id="c"></canvas>
 <div id="ui">
 <label>difficulty <input id="level" type="range" min="1" max="10"> <span id="levelOut"></span></label>
@@ -35,11 +37,14 @@ canvas{display:block}
 <span id="note"></span>
 </div>
 <section id="board">
-<h2 id="boardTitle">leaderboard</h2>
+<h2>leaderboard</h2>
 <ol id="ranks"></ol>
 <p id="privacy">Signing in with Google stores only an anonymous account id and the nickname you choose.</p>
 </section>
-<p id="about">A free, minimal aim trainer: click each circle as its ring closes to practice mouse accuracy and timing.</p>
+<footer id="about">
+<p>A free aim trainer for League of Legends players: right or left click each circle as its ring closes to train click accuracy and timing.</p>
+<p>Not endorsed by Riot Games. League of Legends is a trademark of Riot Games, Inc.</p>
+</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
